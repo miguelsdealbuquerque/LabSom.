@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab. Som — Gravadora Universitária UFMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0A192F;
+      --navy2:   #1A365D;
+      --red:     #E63946;
+      --orange:  #D35400;
+      --yellow:  #FFC300;
+      --teal:    #2A9D8F;
+      --cream:   #F4F1DE;
+      --white:   #FFFFFF;
+      --fd: 'Bebas Neue', sans-serif;
+      --fh: 'Syne', sans-serif;
+      --fb: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--fb);
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(10,25,47,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(42,157,143,0.25);
+    }
+
+    .logo {
+      font-family: var(--fd);
+      font-size: 26px;
+      letter-spacing: 5px;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .logo .dot { color: var(--red); }
+
+    nav { display: flex; gap: 28px; align-items: center; }
+
+    nav a {
+      font-family: var(--fh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(244,241,222,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--yellow); }
+    nav a.cta {
+      padding: 6px 18px;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+    }
+    nav a.cta:hover { background: var(--teal); color: var(--navy); }
+
+    /* ── FLOATING BADGES ── */
+    .badges {
+      position: fixed;
+      bottom: 40px;
+      left: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, padding-left 0.2s;
+    }
+    .badge::before { content: '›'; font-size: 14px; }
+    .badge:hover { background: var(--orange); padding-left: 26px; }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.8fr;
+    }
+    .hb1 { background: linear-gradient(160deg, #1A365D 0%, #0A192F 100%); }
+    .hb2 { background: linear-gradient(160deg, #2A3A52 10%, #0A192F 90%); }
+    .hb3 { background: linear-gradient(160deg, #1A365D 0%, #0A192F 100%); }
+
+    /* Diagonal accent slashes */
+    .hero-slash {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-slash::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 30%;
+      width: 2px;
+      height: 130%;
+      background: linear-gradient(180deg, transparent, var(--teal), transparent);
+      opacity: 0.2;
+      transform: rotate(8deg);
+    }
+    .hero-slash::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 60%;
+      width: 1px;
+      height: 130%;
+      background: linear-gradient(180deg, transparent, var(--red), transparent);
+      opacity: 0.25;
+      transform: rotate(8deg);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        rgba(10,25,47,0.45) 0%,
+        rgba(10,25,47,0.5) 60%,
+        rgba(10,25,47,0.85) 100%
+      );
+    }
+
+    /* Corner accent squares */
+    .hero-corner {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 1px solid rgba(42,157,143,0.2);
+    }
+    .hero-corner.tl { top: 80px; left: 40px; border-right: none; border-bottom: none; }
+    .hero-corner.br { bottom: 80px; right: 40px; border-left: none; border-top: none; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* Red underline bar like Vermilion */
+    .hero-logo-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-lab {
+      font-family: var(--fd);
+      font-size: clamp(72px, 15vw, 180px);
+      line-height: 0.88;
+      letter-spacing: 14px;
+      color: var(--cream);
+      display: block;
+    }
+
+    .hero-som-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .hero-red-bar {
+      height: 12px;
+      background: var(--red);
+      flex: 1;
+      max-width: 120px;
+    }
+
+    .hero-som {
+      font-family: var(--fd);
+      font-size: clamp(36px, 7vw, 80px);
+      letter-spacing: 20px;
+      color: var(--red);
+      padding: 0 16px;
+    }
+
+    .hero-tagline {
+      margin-top: 28px;
+      font-family: var(--fh);
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(244,241,222,0.45);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+    }
+    .scroll-hint span {
+      font-family: var(--fh);
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(244,241,222,0.3);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(180deg, var(--teal), transparent);
+      animation: spulse 2.4s ease-in-out infinite;
+    }
+    @keyframes spulse {
+      0%,100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 620px;
+    }
+
+    .about-left {
+      background: var(--red);
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-label {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.4);
+      display: block;
+    }
+
+    .about-title {
+      font-family: var(--fd);
+      font-size: 88px;
+      line-height: 0.9;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .about-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.82);
+    }
+    .about-body p + p { margin-top: 16px; }
+
+    .about-right {
+      background: var(--navy2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent, transparent 40px,
+          rgba(42,157,143,0.04) 40px, rgba(42,157,143,0.04) 41px
+        );
+    }
+    .about-right::after {
+      content: '';
+      position: absolute;
+      top: 40%; left: 40%;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,195,0,0.07), transparent 70%);
+    }
+    .photo-frame {
+      position: relative;
+      z-index: 1;
+      width: 260px;
+      height: 320px;
+      border: 1px solid rgba(42,157,143,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      top: -10px; right: -10px;
+      width: 100%; height: 100%;
+      border: 1px solid rgba(255,195,0,0.12);
+    }
+    .photo-frame .ph-icon {
+      font-size: 48px;
+      opacity: 0.15;
+    }
+    .photo-frame p {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(42,157,143,0.4);
+      text-align: center;
+    }
+
+    /* ── ARTISTS BANNER ── */
+    #artists-banner {
+      height: 100vh;
+      min-height: 500px;
+      background: var(--navy2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    #artists-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(230,57,70,0.08) 0%, transparent 50%),
+        repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(255,195,0,0.015) 60px, rgba(255,195,0,0.015) 61px);
+    }
+    /* big ghost text */
+    #artists-banner::after {
+      content: 'ARTISTAS';
+      position: absolute;
+      font-family: var(--fd);
+      font-size: 360px;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -10px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .banner-word {
+      font-family: var(--fd);
+      font-size: clamp(80px, 18vw, 240px);
+      letter-spacing: 12px;
+      color: var(--cream);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      line-height: 1;
+    }
+    .banner-word .t { color: var(--teal); }
+    .banner-word .r { color: var(--red); }
+
+    /* ── ARTISTS GRID ── */
+    #artists-grid {
+      background: var(--cream);
+      padding: 72px 40px;
+    }
+    .grid-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(10,25,47,0.12);
+    }
+    .grid-head h2 {
+      font-family: var(--fh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(10,25,47,0.35);
+    }
+    .grid-head span {
+      font-family: var(--fd);
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--red);
+    }
+
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .a-card {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .a-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .a-card:hover .a-bg { transform: scale(1.06); }
+    .a-bg.g1 { background: linear-gradient(150deg, #1A365D, #0A192F); }
+    .a-bg.g2 { background: linear-gradient(150deg, #E63946 20%, #1A365D); }
+    .a-bg.g3 { background: linear-gradient(150deg, #2A9D8F, #0A192F); }
+    .a-bg.g4 { background: linear-gradient(150deg, #D35400, #1A365D); }
+    .a-bg.g5 { background: linear-gradient(150deg, #FFC300 10%, #0A192F 80%); }
+    .a-bg.g6 { background: linear-gradient(150deg, #1A365D, #2A9D8F); }
+
+    .a-ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      opacity: 0.1;
+    }
+    .a-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10,25,47,0.85) 0%, transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px 22px;
+      transition: background 0.3s;
+    }
+    .a-card:hover .a-ov {
+      background: linear-gradient(0deg, rgba(230,57,70,0.75) 0%, transparent 65%);
+    }
+    .a-name {
+      font-family: var(--fd);
+      font-size: 26px;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    /* ── EVENTS ── */
+    #events {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    .ev-poster {
+      background: var(--navy);
+      padding: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ev-poster::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 40px,
+        rgba(42,157,143,0.03) 40px, rgba(42,157,143,0.03) 41px
+      );
+    }
+    .poster-inner {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255,195,0,0.3);
+      padding: 44px 36px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+    }
+    .poster-inner::before {
+      content: '';
+      position: absolute;
+      top: -6px; left: -6px;
+      width: 100%; height: 100%;
+      border: 1px solid rgba(42,157,143,0.15);
+    }
+    .ev-tag {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 18px;
+    }
+    .ev-title {
+      font-family: var(--fd);
+      font-size: 56px;
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 28px;
+    }
+    .ev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .ev-artist {
+      font-family: var(--fh);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ev-details {
+      font-family: var(--fh);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(244,241,222,0.45);
+    }
+    .ev-free {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 24px;
+      border: 1px solid var(--teal);
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .ev-label {
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ev-label::before {
+      content: 'EVENTOS';
+      position: absolute;
+      font-family: var(--fd);
+      font-size: 220px;
+      color: rgba(255,255,255,0.04);
+      letter-spacing: -8px;
+    }
+    .big-vert {
+      font-family: var(--fd);
+      font-size: clamp(56px, 9vw, 130px);
+      letter-spacing: 10px;
+      color: var(--white);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── BLOG ── */
+    #blog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 580px;
+    }
+    .blog-label {
+      background: var(--navy2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-label::before {
+      content: 'BLOG';
+      position: absolute;
+      font-family: var(--fd);
+      font-size: 280px;
+      color: rgba(255,255,255,0.025);
+      letter-spacing: -12px;
+    }
+    .blog-content {
+      background: var(--cream);
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .blog-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--fh);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+    .blog-title {
+      font-family: var(--fd);
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+    .blog-text {
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(10,25,47,0.6);
+      margin-bottom: 28px;
+    }
+    .blog-meta {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(10,25,47,0.35);
+      display: flex;
+      gap: 14px;
+    }
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--fh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+      margin-top: 28px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--red);
+      width: fit-content;
+      transition: gap 0.2s;
+    }
+    .read-more:hover { gap: 18px; }
+
+    /* ── MERCH ── */
+    #merch {
+      min-height: 520px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #merch::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 50%, rgba(255,195,0,0.04) 0%, transparent 55%),
+        repeating-linear-gradient(90deg, transparent, transparent 90px,
+          rgba(255,255,255,0.008) 90px, rgba(255,255,255,0.008) 91px);
+    }
+    /* Vinyl shape */
+    .vinyl {
+      position: absolute;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        #0c0c0c 0px, #131313 3px,
+        #0a0a0a 6px, #131313 9px,
+        #0c0c0c 12px
+      );
+      opacity: 0.35;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: spin 25s linear infinite;
+    }
+    .vinyl::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    .vinyl::after {
+      content: 'LAB. SOM';
+      font-family: var(--fd);
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: rgba(244,241,222,0.5);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+    }
+    @keyframes spin {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+    .merch-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .merch-word {
+      font-family: var(--fd);
+      font-size: clamp(80px, 16vw, 200px);
+      letter-spacing: 18px;
+      color: var(--cream);
+      line-height: 1;
+      text-shadow: 4px 4px 0 rgba(230,57,70,0.3);
+    }
+    .merch-sub {
+      font-family: var(--fh);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255,195,0,0.55);
+      margin-top: 14px;
+    }
+    .merch-btn {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 44px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: var(--fh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .merch-btn:hover { background: var(--cream); }
+
+    /* ── RELEASES ── */
+    #releases {
+      background: var(--white);
+      padding: 80px 60px;
+    }
+    .rel-head { margin-bottom: 48px; }
+    .rel-head h2 {
+      font-family: var(--fd);
+      font-size: 72px;
+      letter-spacing: 6px;
+      color: var(--navy);
+    }
+    .rel-head p {
+      font-size: 13px;
+      color: rgba(10,25,47,0.4);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+    .rel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .embed-block {
+      border: 1px solid rgba(10,25,47,0.1);
+      background: var(--cream);
+    }
+    .embed-bar {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(10,25,47,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .embed-bar span {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(10,25,47,0.35);
+    }
+    .plat {
+      padding: 3px 10px;
+      font-family: var(--fh);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .plat.sp { background: #1DB954; color: #fff; }
+    .plat.sc { background: #FF5500; color: #fff; }
+
+    .embed-ph {
+      padding: 40px;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .embed-ph p {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(10,25,47,0.25);
+      text-align: center;
+      line-height: 2;
+    }
+    .track-list { padding: 0 20px 16px; }
+    .track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(10,25,47,0.06);
+    }
+    .track:last-child { border: none; }
+    .tn { font-family: var(--fd); font-size: 14px; color: rgba(10,25,47,0.22); width: 18px; }
+    .ti { flex: 1; }
+    .tt { font-family: var(--fh); font-size: 13px; font-weight: 600; color: var(--navy); }
+    .ta { font-size: 11px; color: rgba(10,25,47,0.4); margin-top: 2px; }
+    .td { font-family: var(--fd); font-size: 13px; color: rgba(10,25,47,0.28); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 3px solid var(--red);
+      padding: 80px 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .f-brand {}
+    .f-logo {
+      font-family: var(--fd);
+      font-size: 60px;
+      letter-spacing: 6px;
+      color: var(--cream);
+      line-height: 0.9;
+    }
+    .f-logo .dot { color: var(--red); }
+    .f-tagline {
+      font-family: var(--fh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(244,241,222,0.3);
+      margin-top: 14px;
+      line-height: 1.8;
+    }
+    .f-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 36px;
+    }
+    .f-nav a {
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(244,241,222,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .f-nav a:hover { color: var(--teal); }
+
+    .nl-block h3 {
+      font-family: var(--fd);
+      font-size: 44px;
+      letter-spacing: 4px;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .nl-label {
+      font-family: var(--fh);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 28px;
+    }
+    .nl-row { display: flex; }
+    .nl-input {
+      flex: 1;
+      padding: 14px 20px;
+      background: rgba(244,241,222,0.06);
+      border: 1px solid rgba(244,241,222,0.12);
+      border-right: none;
+      color: var(--cream);
+      font-family: var(--fb);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .nl-input::placeholder { color: rgba(244,241,222,0.28); }
+    .nl-input:focus { border-color: var(--teal); }
+    .nl-btn {
+      padding: 14px 28px;
+      background: var(--red);
+      border: none;
+      color: var(--white);
+      font-family: var(--fh);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nl-btn:hover { background: var(--orange); }
+    .nl-note {
+      font-size: 11px;
+      color: rgba(244,241,222,0.28);
+      margin-top: 12px;
+    }
+
+    .f-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid rgba(244,241,222,0.07);
+      padding-top: 28px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .f-bottom p {
+      font-size: 11px;
+      color: rgba(244,241,222,0.22);
+    }
+    .f-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#hero" class="logo">LAB<span class="dot">.</span> SOM</a>
+  <nav>
+    <a href="#about">Sobre</a>
+    <a href="#artists-banner">Artistas</a>
+    <a href="#events">Eventos</a>
+    <a href="#blog">Blog</a>
+    <a href="#merch">Merch</a>
+    <a href="#releases">Lançamentos</a>
+    <a href="#footer" class="cta">Assinar</a>
+  </nav>
+</header>
+
+<!-- FLOATING BADGES -->
+<div class="badges">
+  <a href="#footer" class="badge">Subscribe</a>
+  <a href="https://instagram.com" target="_blank" class="badge">Instagram</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hb1"></div>
+    <div class="hb2"></div>
+    <div class="hb3"></div>
+  </div>
+  <div class="hero-slash"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner br"></div>
+
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <span class="hero-lab">LAB.</span>
+      <div class="hero-som-row">
+        <div class="hero-red-bar"></div>
+        <span class="hero-som">SOM</span>
+        <div class="hero-red-bar"></div>
+      </div>
+    </div>
+    <p class="hero-tagline">Gravadora Universitária — UFMS · Campo Grande</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-left">
+    <div class="section-label">Sobre</div>
+    <h2 class="about-title reveal">SOBRE<br>NÓS</h2>
+    <div class="about-body reveal d1">
+      <p>Lab. Som é a gravadora universitária e laboratório de áudio da UFMS — um espaço não-comercial, gerido por estudantes, dedicado a revelar e amplificar os talentos da comunidade acadêmica de Campo Grande.</p>
+      <p>Mais do que uma gravadora, somos um hub interdisciplinar onde produtores, designers, fotógrafos, videomakers e músicos colaboram para construir carreiras dentro da universidade.</p>
+      <p>Impulsionados pelo amor à música e à comunidade, criamos espaço para que a cena local do Mato Grosso do Sul floresça e ganhe o mundo.</p>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="photo-frame">
+      <div class="ph-icon">🎙</div>
+      <p>Foto do<br>estúdio aqui</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ARTISTS BANNER ══ -->
+<section id="artists-banner">
+  <div class="banner-word">AR<span class="t">T</span>IS<span class="r">T</span>AS</div>
+</section>
+
+<!-- ══ ARTISTS GRID ══ -->
+<section id="artists-grid">
+  <div class="grid-head">
+    <h2>Nossos artistas</h2>
+    <span>2025 Roster</span>
+  </div>
+  <div class="artist-grid">
+    <div class="a-card reveal">
+      <div class="a-bg g1"></div>
+      <div class="a-ph">♩</div>
+      <div class="a-ov"><span class="a-name">Artista 1</span></div>
+    </div>
+    <div class="a-card reveal d1">
+      <div class="a-bg g2"></div>
+      <div class="a-ph">♪</div>
+      <div class="a-ov"><span class="a-name">Artista 2</span></div>
+    </div>
+    <div class="a-card reveal d2">
+      <div class="a-bg g3"></div>
+      <div class="a-ph">♫</div>
+      <div class="a-ov"><span class="a-name">Artista 3</span></div>
+    </div>
+    <div class="a-card reveal d1">
+      <div class="a-bg g4"></div>
+      <div class="a-ph">♬</div>
+      <div class="a-ov"><span class="a-name">Artista 4</span></div>
+    </div>
+    <div class="a-card reveal d2">
+      <div class="a-bg g5"></div>
+      <div class="a-ph">♩</div>
+      <div class="a-ov"><span class="a-name">Artista 5</span></div>
+    </div>
+    <div class="a-card reveal d3">
+      <div class="a-bg g6"></div>
+      <div class="a-ph">♪</div>
+      <div class="a-ov"><span class="a-name">Artista 6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EVENTS ══ -->
+<section id="events">
+  <div class="ev-poster">
+    <div class="poster-inner">
+      <div class="ev-tag">★ Próximo Evento ★</div>
+      <div class="ev-title">NOITE<br>DO<br>LAB</div>
+      <div class="ev-list">
+        <div class="ev-artist">Artista A</div>
+        <div class="ev-artist">Artista B</div>
+        <div class="ev-artist">Artista C</div>
+      </div>
+      <div class="ev-details">20:00 · 15 Agosto · UFMS</div>
+      <div class="ev-free">Entrada Gratuita</div>
+    </div>
+  </div>
+  <div class="ev-label">
+    <span class="big-vert">EVENTOS</span>
+  </div>
+</section>
+
+<!-- ══ BLOG ══ -->
+<section id="blog">
+  <div class="blog-label">
+    <span class="big-vert" style="color: var(--teal);">BLOG</span>
+  </div>
+  <div class="blog-content">
+    <span class="blog-tag">Em Destaque</span>
+    <h2 class="blog-title reveal">A Cena<br>Musical de<br>Campo Grande</h2>
+    <p class="blog-text reveal d1">Com a chegada de novos espaços independentes e o crescimento das plataformas digitais, a música feita no Mato Grosso do Sul finalmente encontra seu caminho. Mas quais são os desafios reais para quem faz música aqui?</p>
+    <div class="blog-meta">
+      <span>Lab. Som</span>
+      <span>·</span>
+      <span>Abril 2025</span>
+    </div>
+    <a href="#" class="read-more">Ler artigo →</a>
+  </div>
+</section>
+
+<!-- ══ MERCH ══ -->
+<section id="merch">
+  <div class="vinyl"></div>
+  <div class="merch-content">
+    <div class="merch-word">MERCH</div>
+    <p class="merch-sub">Vinis · Camisetas · Releases Físicos</p>
+    <a href="#" class="merch-btn">Ver loja →</a>
+  </div>
+</section>
+
+<!-- ══ RELEASES ══ -->
+<section id="releases">
+  <div class="rel-head">
+    <h2>LANÇAMENTOS</h2>
+    <p>Ouça os artistas do Lab. Som — 2025</p>
+  </div>
+  <div class="rel-grid">
+    <div class="embed-block">
+      <div class="embed-bar">
+        <span>Playlist Oficial 2025</span>
+        <span class="plat sp">Spotify</span>
+      </div>
+      <div class="embed-ph">
+        <!--
+          COMO USAR: substitua o conteúdo abaixo pelo embed do Spotify.
+          Exemplo:
+          <iframe style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/SEU_ID?utm_source=generator"
+            width="100%" height="352" frameBorder="0"
+            allowfullscreen allow="autoplay; clipboard-write;
+            encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        -->
+        <p>Cole aqui o embed<br>da playlist do Spotify</p>
+      </div>
+    </div>
+    <div class="embed-block">
+      <div class="embed-bar">
+        <span>Faixas Recentes</span>
+        <span class="plat sc">SoundCloud</span>
+      </div>
+      <!--
+        COMO USAR: cole o iframe do SoundCloud acima da track-list,
+        ou deixe apenas a track-list como vitrine manual.
+      -->
+      <div class="track-list">
+        <div class="track">
+          <span class="tn">1</span>
+          <div class="ti"><div class="tt">Nome da Faixa</div><div class="ta">Artista 1</div></div>
+          <span class="td">3:24</span>
+        </div>
+        <div class="track">
+          <span class="tn">2</span>
+          <div class="ti"><div class="tt">Segunda Música</div><div class="ta">Artista 2</div></div>
+          <span class="td">4:10</span>
+        </div>
+        <div class="track">
+          <span class="tn">3</span>
+          <div class="ti"><div class="tt">Terceira Faixa</div><div class="ta">Artista 3</div></div>
+          <span class="td">2:58</span>
+        </div>
+        <div class="track">
+          <span class="tn">4</span>
+          <div class="ti"><div class="tt">Quarta Música</div><div class="ta">Artista 4</div></div>
+          <span class="td">3:47</span>
+        </div>
+        <div class="track">
+          <span class="tn">5</span>
+          <div class="ti"><div class="tt">Quinta Faixa</div><div class="ta">Artista 5</div></div>
+          <span class="td">5:03</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER / NEWSLETTER ══ -->
+<footer id="footer">
+  <div class="f-brand">
+    <div class="f-logo">LAB<span class="dot">.</span><br>SOM</div>
+    <p class="f-tagline">Gravadora Universitária<br>UFMS · Campo Grande, MS</p>
+    <nav class="f-nav">
+      <a href="#about">Sobre</a>
+      <a href="#artists-banner">Artistas</a>
+      <a href="#events">Eventos</a>
+      <a href="#blog">Blog</a>
+      <a href="#merch">Merch</a>
+      <a href="#releases">Lançamentos</a>
+    </nav>
+  </div>
+  <div class="nl-block">
+    <h3>NEWSLETTER</h3>
+    <p class="nl-label">On the Sound — Lab. Som</p>
+    <div class="nl-row">
+      <input type="email" class="nl-input" placeholder="seu@email.com">
+      <button class="nl-btn">Assinar</button>
+    </div>
+    <p class="nl-note">Sem spam. Só música, eventos e novidades do Lab.</p>
+  </div>
+  <div class="f-bottom">
+    <p>© 2025 Lab. Som — UFMS. Todos os direitos reservados.</p>
+    <p>Feito com ♪ em Campo Grande · <a href="https://ufms.br">UFMS</a></p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
